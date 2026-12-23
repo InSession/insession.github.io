@@ -1,88 +1,15 @@
----
-layout: default
-title: Jordan Marx
----
-<section class="hero wrap">
-  <h1><span>Real estate broker.</span> <span>Maker of software and games.</span></h1>
-  <div class="hero-foot">
-    <p class="lead">I’m a licensed Oregon broker with eXp&nbsp;Realty,&nbsp;LLC and a former county appraiser. I also build games and apps under the name Intuition Soft-works.</p>
-    <p class="actions"><a class="btn" href="#follow">Follow my work</a> <a class="btn quiet" href="#projects">See the projects</a></p>
-  </div>
-</section>
-
-<section class="wrap" id="projects" aria-labelledby="h-projects">
-  <h2 class="vh" id="h-projects">Projects</h2>
-  <div class="plat">
-  {%- assign all = site.projects | sort: "order" -%}
-  {%- for p in all %}
-    <article class="lot lot-{{ forloop.index }}{% if p.phone %} lot-phone{% endif %}">
-      <div class="pic"><img src="{{ '/assets/img/' | append: p.image | append: '-' | append: p.image_w | append: '.webp' | relative_url }}" {% if p.image_small != p.image_w %}srcset="{{ '/assets/img/' | append: p.image | append: '-' | append: p.image_small | append: '.webp' | relative_url }} {{ p.image_small }}w, {{ '/assets/img/' | append: p.image | append: '-' | append: p.image_w | append: '.webp' | relative_url }} {{ p.image_w }}w" sizes="(max-width: 760px) 94vw, 60vw" {% endif %}width="{{ p.image_w }}" height="{{ p.image_h }}" alt="{{ p.alt | escape }}"{% unless forloop.first %} loading="lazy"{% endunless %}></div>
-      <div class="txt">
-        <p class="status">{{ p.status }}</p>
-        <h3><a href="{{ p.url | relative_url }}">{{ p.title }}</a></h3>
-        <p>{{ p.summary }}</p>
-        <p class="go"><a href="{{ p.links[0].url }}">{{ p.links[0].label }}</a></p>
-      </div>
-    </article>
-  {%- endfor %}
-  </div>
-</section>
-
-<section class="wrap split" id="about" aria-labelledby="h-about">
-  <h2 id="h-about">About</h2>
-  <div class="about-in">
-  <div class="prose">
-    <p>I valued property for Lane County, Oregon from 2007 to 2012, and I’m now a licensed broker with eXp Realty, LLC in La Pine, working mostly with land, investment property and property tax appeals.</p>
-    <p>I also build things: my own valuation tools for work, and games and apps under the name Intuition Soft-works.</p>
-    <p>My real estate clients rate me 5.0 stars across <a href="https://www.zillow.com/profile/OregonRealtyPro#reviews">7 reviews on Zillow</a> and <a href="https://share.google/HMmlmJoDPgLMna02l">9 on Google</a>, as of November 2026.</p>
-  </div>
-  <dl class="facts">
-    <div><dt>Real estate</dt><dd><a href="https://www.oregonrealtypro.com/">oregonrealtypro.com</a></dd></div>
-    <div><dt>Education</dt><dd>MBA, Marylhurst University</dd><dd>BA in Political Science, University of Oregon</dd></div>
-    <div><dt>Based in</dt><dd>La Pine, Oregon</dd></div>
-  </dl>
-  </div>
-</section>
-
-<section class="wrap split" aria-labelledby="h-updates">
-  <h2 id="h-updates">What’s new</h2>
-  <div>
-    <ol class="updates">{% for u in site.data.updates limit: 4 %}{% include update.html u=u %}{% endfor %}</ol>
-    <p class="more"><a href="{{ '/updates/' | relative_url }}">All updates</a></p>
-  </div>
-</section>
-
-<section class="follow" id="follow" aria-labelledby="h-follow">
-  <div class="wrap split">
-    <div>
-      <h2 id="h-follow">Follow my work</h2>
-      <p>{% if site.signup_key != "" %}Leave your details and I’ll write when there’s something new to try.{% else %}New versions and new projects are posted here as they happen.{% endif %}</p>
-      <ul class="ways">
-        {% if site.linkedin != "" %}<li><a href="{{ site.linkedin }}">Connect on LinkedIn</a></li>{% endif %}
-        {% for s in site.social %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>
-        {% endfor %}        <li><a href="{{ '/feed.xml' | relative_url }}">Subscribe to the feed</a></li>
-      </ul>
-    </div>
-    {% if site.signup_key != "" %}
-    <form action="https://api.web3forms.com/submit" method="post">
-      <input type="hidden" name="access_key" value="{{ site.signup_key }}">
-      <input type="hidden" name="subject" value="New sign-up from your website">
-      <input type="hidden" name="from_name" value="jordan marx website">
-      <input type="hidden" name="redirect" value="{{ '/thanks/' | absolute_url }}">
-      <input class="trap" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <label for="f-name">Name</label>
-      <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
-      <label for="f-email">Email</label>
-      <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
-      <label for="f-msg">Message <span>(optional)</span></label>
-      <textarea id="f-msg" name="message" rows="3" maxlength="2000"></textarea>
-      <label class="check"><input type="checkbox" name="newsletter" value="Yes"> <span>Send me the email newsletter</span></label>
-      <button class="btn" type="submit">Sign up</button>
-      <p class="fine">Your details come to me by email, through a service called Web3Forms. I use them only to reply and to send what you asked for.</p>
-    </form>
-    {% endif %}
-  </div>
-</section>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Jordan Marx","url":"{{ site.url }}/","jobTitle":"Real estate broker","worksFor":{"@type":"Organization","name":"eXp Realty, LLC"},"homeLocation":{"@type":"Place","name":"La Pine, Oregon"},"sameAs":["https://www.oregonrealtypro.com/"{% if site.linkedin != "" %},{{ site.linkedin | jsonify }}{% endif %}{% for s in site.social %},{{ s.url | jsonify }}{% endfor %}]}
-</script>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jordan Marx has moved to jordantmarx.com</title>
+<link rel="canonical" href="https://jordantmarx.com/">
+<script>location.replace("https://jordantmarx.com"+location.pathname+location.search+location.hash)</script>
+<meta http-equiv="refresh" content="1; url=https://jordantmarx.com/">
+<style>body{margin:0;padding:3rem 1.25rem;background:#f3f5f0;color:#16211b;font:1.125rem/1.6 system-ui,sans-serif}a{color:#1d5a40}</style>
+</head>
+<body>
+<p>This site has moved to <a href="https://jordantmarx.com/">jordantmarx.com</a>.</p>
+</body>
+</html>
