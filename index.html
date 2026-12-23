@@ -59,7 +59,8 @@ title: Jordan Marx
       <p>{% if site.signup_key != "" %}Leave your details and I’ll write when there’s something new to try.{% else %}New versions and new projects are posted here as they happen.{% endif %}</p>
       <ul class="ways">
         {% if site.linkedin != "" %}<li><a href="{{ site.linkedin }}">Connect on LinkedIn</a></li>{% endif %}
-        <li><a href="{{ '/feed.xml' | relative_url }}">Subscribe to the feed</a></li>
+        {% for s in site.social %}<li><a href="{{ s.url }}">{{ s.label }}</a></li>
+        {% endfor %}        <li><a href="{{ '/feed.xml' | relative_url }}">Subscribe to the feed</a></li>
       </ul>
     </div>
     {% if site.signup_key != "" %}
@@ -83,5 +84,5 @@ title: Jordan Marx
   </div>
 </section>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Jordan Marx","url":"{{ site.url }}/","jobTitle":"Real estate broker","worksFor":{"@type":"Organization","name":"eXp Realty, LLC"},"homeLocation":{"@type":"Place","name":"La Pine, Oregon"},"sameAs":["https://www.oregonrealtypro.com/"{% if site.linkedin != "" %},{{ site.linkedin | jsonify }}{% endif %}]}
+{"@context":"https://schema.org","@type":"Person","name":"Jordan Marx","url":"{{ site.url }}/","jobTitle":"Real estate broker","worksFor":{"@type":"Organization","name":"eXp Realty, LLC"},"homeLocation":{"@type":"Place","name":"La Pine, Oregon"},"sameAs":["https://www.oregonrealtypro.com/"{% if site.linkedin != "" %},{{ site.linkedin | jsonify }}{% endif %}{% for s in site.social %},{{ s.url | jsonify }}{% endfor %}]}
 </script>
