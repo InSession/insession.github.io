@@ -6,7 +6,7 @@ baseurl: ""
 lang: en
 
 # Your LinkedIn profile address. While this is empty, no LinkedIn link is shown.
-linkedin: ""
+linkedin: "https://www.linkedin.com/in/jordantmarx"
 
 # The access key from web3forms.com. It is made to be public.
 # While this is empty, the sign-up box is not shown.
