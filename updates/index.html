@@ -1,0 +1,6 @@
+---
+title: Updates
+description: What's new in Jordan Marx's projects, newest first.
+---
+<p class="lead">What’s new in each project, newest first. You can also <a href="{{ '/feed.xml' | relative_url }}">subscribe to the feed</a>.</p>
+<ol class="updates">{% for u in site.data.updates %}{% include update.html u=u %}{% endfor %}</ol>

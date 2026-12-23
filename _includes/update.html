@@ -1,0 +1,9 @@
+{%- assign p = site.projects | where: "slug", include.u.project | first -%}
+<li>
+  <time datetime="{{ include.u.date | date: '%Y-%m-%d' }}">{{ include.u.date | date: "%-d %b %Y" }}</time>
+  <div>
+    <h3>{{ include.u.title | smartify }}</h3>
+    <p>{{ include.u.text | smartify }}</p>
+    {% if p and p.url != page.url %}<a href="{{ p.url | relative_url }}">{{ p.title }}</a>{% endif %}
+  </div>
+</li>

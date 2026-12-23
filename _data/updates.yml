@@ -1,0 +1,47 @@
+# What's new, newest first. To add an update, copy one block to the top and edit it.
+# project is the name of a file in _projects, without ".md".
+
+- date: 2026-12-23
+  project: cozy-arena
+  title: A workshop of its own
+  text: Small homes now have a cellar workshop, so the crafting benches no longer crowd the bed. Travellers, shops and outlaws also belong more clearly to the province you meet them in.
+
+- date: 2026-12-22
+  project: cozy-arena
+  title: Shields in thirteen styles
+  text: Every people of Tamriel now makes shields in its own style, and you can tell whose is whose from the outline alone.
+
+- date: 2026-12-20
+  project: imperial-trade-wars
+  title: First version online
+  text: Two to five players, computer opponents for empty seats, spectators, and a name and picture for every card.
+
+- date: 2026-12-19
+  project: cozy-arena
+  title: Hints, save slots and smarter fights
+  text: New players get a hint when they need one, there are five save slots, and enemies now flank, fall back and show a blow before it lands.
+
+- date: 2026-12-16
+  project: cozy-arena
+  title: A download for Windows
+  text: Cozy Arena can be downloaded for Windows as well as played in the browser.
+
+- date: 2026-11-28
+  project: the-deck
+  title: Getting the Android app ready
+  text: The Android app now builds for Google Play, with a privacy policy and a short film to go with it. It isn't out yet.
+
+- date: 2026-08-25
+  project: the-deck
+  title: A hundred cards to choose from
+  text: A library of one hundred small tasks to add to your deck, and a page that explains how the app works.
+
+- date: 2026-08-20
+  project: willowbrook
+  title: Open to play
+  text: The village is open, on a computer, phone or tablet.
+
+- date: 2026-08-05
+  project: the-deck
+  title: Works offline
+  text: The Deck can be added to a phone's home screen and opens without a connection.

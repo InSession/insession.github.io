@@ -1,0 +1,26 @@
+---
+layout: default
+---
+{%- assign all = site.projects | sort: "order" -%}
+{%- for p in all -%}{%- if p.url == page.url -%}{%- assign i = forloop.index -%}{%- endif -%}{%- endfor -%}
+{%- assign n = i | modulo: all.size -%}{%- assign next = all[n] -%}
+<article class="wrap project{% if page.phone %} is-phone{% endif %}">
+  <header class="p-head">
+    <p class="status">{{ page.status }}</p>
+    <h1>{{ page.title }}</h1>
+    <p class="lead">{{ page.summary }}</p>
+    <p class="actions">{% for l in page.links %}<a class="btn{% unless forloop.first %} quiet{% endunless %}" href="{{ l.url }}">{{ l.label }}</a>{% endfor %}</p>
+  </header>
+  <div class="p-hero"><img src="{{ '/assets/img/' | append: page.image | append: '-' | append: page.image_w | append: '.webp' | relative_url }}" width="{{ page.image_w }}" height="{{ page.image_h }}" alt="{{ page.alt | escape }}"></div>
+  <div class="p-body">
+    <div class="prose">{{ content }}</div>
+    <dl class="facts">{% for f in page.facts %}<div><dt>{{ f.k }}</dt><dd>{{ f.v }}</dd></div>{% endfor %}</dl>
+  </div>
+  {% if page.gallery %}<div class="gallery g{{ page.gallery.size }}">{% for g in page.gallery %}
+    <figure class="{% if g.h > g.w %}tall{% else %}wide{% endif %}"><img src="{{ '/assets/img/' | append: g.src | append: '.webp' | relative_url }}" width="{{ g.w }}" height="{{ g.h }}" alt="{{ g.alt | escape }}" loading="lazy"><figcaption>{{ g.caption }}</figcaption></figure>{% endfor %}
+  </div>{% endif %}
+  {% assign mine = site.data.updates | where: "project", page.slug %}{% if mine.size > 0 %}
+  <section class="p-updates"><h2>What’s new</h2><ol class="updates">{% for u in mine limit: 4 %}{% include update.html u=u %}{% endfor %}</ol></section>{% endif %}
+  {% if page.note %}<p class="note">{{ page.note }}</p>{% endif %}
+  <p class="next">Next project <a href="{{ next.url | relative_url }}">{{ next.title }}</a></p>
+</article>

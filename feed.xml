@@ -1,0 +1,19 @@
+---
+layout: null
+---
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+<title>{{ site.title }}: updates</title>
+<link href="{{ '/feed.xml' | absolute_url }}" rel="self"/>
+<link href="{{ '/' | absolute_url }}"/>
+<id>{{ '/' | absolute_url }}</id>
+<updated>{{ site.data.updates[0].date | date_to_xmlschema }}</updated>
+<author><name>{{ site.title }}</name></author>
+{% for u in site.data.updates %}{% assign p = site.projects | where: "slug", u.project | first %}<entry>
+<title>{{ p.title | xml_escape }}: {{ u.title | xml_escape }}</title>
+<link href="{{ p.url | absolute_url }}"/>
+<id>{{ '/updates/' | absolute_url }}#{{ u.date | date: "%Y-%m-%d" }}-{{ u.title | slugify }}</id>
+<updated>{{ u.date | date_to_xmlschema }}</updated>
+<content type="text">{{ u.text | xml_escape }}</content>
+</entry>
+{% endfor %}</feed>

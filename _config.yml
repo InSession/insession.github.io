@@ -1,0 +1,26 @@
+# Settings for the whole site. Change a value, commit, and GitHub rebuilds the site.
+title: Jordan Marx
+description: Jordan Marx is a licensed Oregon real estate broker with eXp Realty, LLC and a maker of software and games.
+url: "https://insession.github.io"
+baseurl: ""
+lang: en
+
+# Your LinkedIn profile address. While this is empty, no LinkedIn link is shown.
+linkedin: ""
+
+# The access key from web3forms.com. It is made to be public.
+# While this is empty, the sign-up box is not shown.
+signup_key: ""
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+
+defaults:
+  - scope: { path: "", type: projects }
+    values: { layout: project }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude: [README.md, _config.preview.yml, Gemfile, Gemfile.lock, vendor, node_modules]
