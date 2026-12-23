@@ -17,7 +17,7 @@ social:
 
 # The access key from web3forms.com. It is made to be public.
 # While this is empty, the sign-up box is not shown.
-signup_key: ""
+signup_key: "599fec8b-1db1-43d3-ac95-9d9190275fc1"
 
 collections:
   projects:
