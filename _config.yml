@@ -13,6 +13,7 @@ social:
   - { label: Project videos on YouTube, url: "https://www.youtube.com/channel/UCVQvNLo837uVkMvpkCIs2Gg/videos" }
   - { label: Real estate on Facebook, url: "https://www.facebook.com/JordanMarxRealEstate/" }
   - { label: Real estate on Instagram, url: "https://www.instagram.com/oregonrealtypro/" }
+  - { label: Personal profile on Facebook, url: "https://www.facebook.com/Jordantmarx/" }
 
 # The access key from web3forms.com. It is made to be public.
 # While this is empty, the sign-up box is not shown.
